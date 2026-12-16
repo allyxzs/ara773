@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes, demo e gráfico
+        run: |
+          chmod +x bin/ara773
+          ./bin/ara773 --version
+          node --test tests/*.test.ts
+          ./bin/ara773 demo
+          ./bin/ara773 grafico > /tmp/ara773-grafico.svg
+          diff assets/grafico.svg /tmp/ara773-grafico.svg
+          ./bin/ara773 analisar exemplo/Dockerfile
